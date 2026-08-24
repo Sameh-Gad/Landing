@@ -10,7 +10,7 @@
 
 ## 📸 Screenshot
 
-![Preview](./images/screenshot.png)
+![Preview](./images/Screenshot.png)
 
 ## ✨ Features
 

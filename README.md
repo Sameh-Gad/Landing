@@ -6,6 +6,22 @@ A responsive one-page landing page built with semantic HTML5 and pure CSS3, with
 
 ![Leon preview](./images/Screenshot.png)
 
+## Project Background
+
+This is a course-based learning project built by following HTML and CSS lessons from Elzero Web School.
+
+The project follows the course material and was completed as part of my practical learning journey. It helped me practice HTML structure, CSS styling, responsive layouts, and frontend fundamentals.
+
+This repository is presented as a learning exercise, not as an original design project.
+
+### What I practiced
+
+- Semantic HTML5 page structure
+- A CSS-only header mega menu
+- Flexbox and CSS Grid layouts
+- Fluid typography with `clamp()` and responsive media queries
+- CSS transitions and keyframe animations
+
 ## Sections
 
 Header with a CSS mega menu, Features, Services, Portfolio, About, Contact and footer.
@@ -45,7 +61,3 @@ Landing/
 ├── images/             # WebP imagery and preview screenshot
 └── webfonts/           # Font Awesome font files
 ```
-
-## Credits
-
-Built as part of my frontend learning journey, following a design from [Elzero Web School](https://elzero.org/). The implementation and styling are my own.

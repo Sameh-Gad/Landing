@@ -4,8 +4,8 @@
 :root {
   --main-color: #10cab7;
   --text-color: #333;
-  --text-lighter: #797979;
-  --text-light: #777;
+  --text-lighter: #6b6b6b;
+  --text-light: #6b6b6b;
   --secondary-color: #2c4755;
   --bg-gray: #ebeced;
   --bg-light: #f6f6f6;
@@ -14,6 +14,32 @@
   --hover-transition: 0.3s;
   --main-duration: 0.45s;
   --header-height: 64px;
+}
+
+/* ========================================
+   Focus visibility & skip link
+======================================== */
+:focus-visible {
+  outline: 3px solid var(--main-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 999;
+  background: var(--secondary-color);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: top var(--hover-transition);
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+  outline-color: var(--white);
 }
 
 /* ========================================

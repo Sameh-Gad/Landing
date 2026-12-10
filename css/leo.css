@@ -184,10 +184,6 @@ a {
   padding-inline:15px;
 }
 
-#menu-toggle {
-  display: none;
-}
-
 /* زر الهامبرجر */
 .header .icon {
   display: none;
@@ -268,7 +264,7 @@ a {
     right: 12px;
   }
 
-  #menu-toggle:checked + .icon + .links ul {
+  .header .icon[aria-expanded="true"] + .links ul {
     display: flex;
     animation: menuIn 0.28s ease forwards;
   }
@@ -284,15 +280,15 @@ a {
     }
   }
 
-  #menu-toggle:checked + .icon span:nth-child(1) {
+  .header .icon[aria-expanded="true"] span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
   }
 
-  #menu-toggle:checked + .icon span:nth-child(2) {
+  .header .icon[aria-expanded="true"] span:nth-child(2) {
     opacity: 0;
   }
 
-  #menu-toggle:checked + .icon span:nth-child(3) {
+  .header .icon[aria-expanded="true"] span:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
   }
 

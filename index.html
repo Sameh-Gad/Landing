@@ -32,18 +32,22 @@
           <img src="images/logo.webp" alt="Leon Logo">
         </div>
 
-        <!-- Hidden Checkbox -->
-        <input type="checkbox" id="menu-toggle" />
-
-        <!-- Hamburger Icon -->
-        <label for="menu-toggle" class="icon">
+        <!-- Menu toggle: a real button, so it is reachable by keyboard -->
+        <button
+          type="button"
+          class="icon"
+          id="menu-toggle"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </label>
+        </button>
 
         <!-- Navigation -->
-        <nav class="links">
+        <nav class="links" id="site-nav" aria-label="Main navigation">
           <ul>
             <li><a href="#features">Features</a></li>
             <li><a href="#services">Services</a></li>
@@ -248,10 +252,20 @@
          SCRIPT
     ======================================== -->
     <script>
-      document.querySelectorAll('.links a').forEach(link => {
-        link.addEventListener('click', () => {
-          document.getElementById('menu-toggle').checked = false;
-        });
+      const menuToggle = document.getElementById('menu-toggle');
+      const closeMenu = () => menuToggle.setAttribute('aria-expanded', 'false');
+
+      menuToggle.addEventListener('click', () => {
+        const open = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!open));
+      });
+
+      document.querySelectorAll('.links a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
       });
     </script>
   </body>

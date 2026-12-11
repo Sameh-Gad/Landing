@@ -25,6 +25,7 @@
     <!-- ========================================
          HEADER & NAVIGATION
     ======================================== -->
+    <a href="#main" class="skip-link">Skip to content</a>
     <header class="header">
       <div class="container">
         <!-- Logo -->
@@ -32,18 +33,22 @@
           <img src="images/logo.webp" alt="Leon Logo">
         </div>
 
-        <!-- Hidden Checkbox -->
-        <input type="checkbox" id="menu-toggle" />
-
-        <!-- Hamburger Icon -->
-        <label for="menu-toggle" class="icon">
+        <!-- Menu toggle: a real button, so it is reachable by keyboard -->
+        <button
+          type="button"
+          class="icon"
+          id="menu-toggle"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </label>
+        </button>
 
         <!-- Navigation -->
-        <nav class="links">
+        <nav class="links" id="site-nav" aria-label="Main navigation">
           <ul>
             <li><a href="#features">Features</a></li>
             <li><a href="#services">Services</a></li>
@@ -58,7 +63,7 @@
     <!-- ========================================
          LANDING SECTION
     ======================================== -->
-    <main>
+    <main id="main">
     <section class="landing" aria-label="Landing Section">
       <div class="intro-text">
         <h1>Hello There</h1>
@@ -226,9 +231,9 @@
 
           <!-- Social Media -->
           <div class="social">
-            <a href="#" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="#" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
-            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" title="Twitter" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
@@ -248,10 +253,20 @@
          SCRIPT
     ======================================== -->
     <script>
-      document.querySelectorAll('.links a').forEach(link => {
-        link.addEventListener('click', () => {
-          document.getElementById('menu-toggle').checked = false;
-        });
+      const menuToggle = document.getElementById('menu-toggle');
+      const closeMenu = () => menuToggle.setAttribute('aria-expanded', 'false');
+
+      menuToggle.addEventListener('click', () => {
+        const open = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!open));
+      });
+
+      document.querySelectorAll('.links a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
       });
     </script>
   </body>

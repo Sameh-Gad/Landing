@@ -24,10 +24,20 @@ Header with a CSS mega menu, Features, Services, Portfolio, About, Contact and f
 
 ## Features
 
-- **Responsive:** adapts across mobile, tablet and desktop, including the header mega menu built with CSS only.
+- **Responsive:** adapts across mobile, tablet and desktop, including the header menu, which is a real button driven by `aria-expanded` and works from the keyboard.
 - **Semantic and accessible:** semantic sectioning elements, alt text on every image, and `lang`/viewport metadata.
 - **Modern CSS:** custom properties, Flexbox and CSS Grid, `clamp()` for fluid typography, media queries, transitions and keyframe animations.
 - **SEO basics:** meta description and keywords.
+
+## Accessibility
+
+Checked with axe-core, a keyboard-only pass and a screen-size pass at 375 / 768 / 1024 px.
+
+- **Keyboard:** the mobile menu is a real `<button>` with `aria-expanded` and `aria-controls`, opens with Enter or Space and closes on Escape; `:focus-visible` mirrors the hover styling; a skip link jumps past the header.
+- **Names:** the three icon-only social links have `aria-label`.
+- **Contrast:** the two grey text tokens were 4.35 and 4.47 against white, both just under AA, and are `#6b6b6b` now.
+
+Known limitations, left alone on purpose: the oversized section headings are decorative colour-on-white by design and sit below AA, and there is no RTL support (the layout uses physical left/right values).
 
 ## Tech stack
 

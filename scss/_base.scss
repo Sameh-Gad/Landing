@@ -7,6 +7,32 @@
 
 
 /* ========================================
+   Focus visibility & skip link
+======================================== */
+:focus-visible {
+  outline: 3px solid $main-color;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 999;
+  background: $secondary-color;
+  color: $white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: top $hover-transition;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+  outline-color: $white;
+}
+
+/* ========================================
    Reset & Global
 ======================================== */
 * {
